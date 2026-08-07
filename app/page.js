@@ -3,7 +3,7 @@ import Hero from '@/components/hero';
 import Aboutus from '@/components/aboutus';
 import Program from '@/components/program';
 import Schedule from '@/components/schedule';
-import ContactForm from '@/components/contactform';
+import ContactModal from '@/components/contact-modal';
 import SectionWrapper from '@/components/ui/section-wrapper';
 import { CONTACT_INFO } from '@/lib/contact-info';
 
@@ -40,13 +40,27 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Right — form */}
-              <div className="bg-white rounded-2xl p-8 shadow-xl">
-                <ContactForm />
+              {/* Right — CTA opening the contact modal */}
+              <div className="bg-white rounded-2xl p-8 shadow-xl flex flex-col items-start justify-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Masz pytania?</h3>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  Wypełnij krótki formularz kontaktowy, a odezwiemy się najszybciej, jak to możliwe.
+                </p>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 bg-orange-700 text-white font-semibold px-6 py-3 rounded-xl hover:bg-orange-800 transition-colors duration-200"
+                >
+                  Napisz wiadomość
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
               </div>
             </div>
           </SectionWrapper>
         </section>
+
+        <ContactModal />
 
         {/* Footer */}
         <footer className="bg-gray-950 border-t border-gray-800 py-8">
