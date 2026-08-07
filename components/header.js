@@ -52,12 +52,14 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link
+          {/* Native <a>: a same-page hash change fires `hashchange`, which the
+              contact modal listens for. Next <Link> uses History API (no event). */}
+          <a
             href={CTA.href}
             className="bg-orange-700 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-orange-800 transition-colors duration-200"
           >
             {CTA.label}
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile hamburger */}
@@ -94,13 +96,13 @@ export default function Header() {
               </li>
             ))}
             <li className="pt-2">
-              <Link
+              <a
                 href={CTA.href}
                 className="block text-center bg-orange-700 text-white font-semibold py-2 rounded-full hover:bg-orange-800 transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 {CTA.label}
-              </Link>
+              </a>
             </li>
           </ul>
         </nav>

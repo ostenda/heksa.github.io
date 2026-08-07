@@ -18,7 +18,9 @@ export default function Home() {
         <div id="schedule"><Schedule /></div>
 
         {/* Contact section */}
-        <section id="contact" className="bg-gray-950 py-24">
+        {/* No id="contact": #contact only triggers the modal (via hash), it is
+            not a scroll target — CTAs open the popup without jumping the page. */}
+        <section className="bg-gray-950 py-24">
           <SectionWrapper>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               {/* Left */}
