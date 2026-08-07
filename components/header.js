@@ -34,18 +34,18 @@ export default function Header() {
             className="h-12 w-auto object-contain rounded"
           />
           <span className="hidden sm:block font-bold text-gray-900 text-lg leading-tight">
-            KS <span className="text-orange-600">HEKSA</span>
+            KS <span className="text-orange-700">HEKSA</span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Menu główne" className="hidden md:flex items-center gap-8">
           <ul className="flex items-center gap-8 text-gray-600 font-medium">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="hover:text-orange-600 transition-colors duration-200 text-sm uppercase tracking-wide"
+                  className="hover:text-orange-700 transition-colors duration-200 text-sm uppercase tracking-wide"
                 >
                   {label}
                 </Link>
@@ -54,7 +54,7 @@ export default function Header() {
           </ul>
           <Link
             href={CTA.href}
-            className="bg-orange-600 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-orange-700 transition-colors duration-200"
+            className="bg-orange-700 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-orange-800 transition-colors duration-200"
           >
             {CTA.label}
           </Link>
@@ -64,8 +64,9 @@ export default function Header() {
         <button
           className="md:hidden text-gray-700 p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Zamknij menu' : 'Otwórz menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             {menuOpen ? (
@@ -79,13 +80,13 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <nav className="md:hidden bg-white border-t border-gray-100 px-6 pb-5">
+        <nav id="mobile-menu" aria-label="Menu mobilne" className="md:hidden bg-white border-t border-gray-100 px-6 pb-5">
           <ul className="flex flex-col gap-1 pt-3">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="block py-2 text-gray-700 font-medium hover:text-orange-600 transition-colors duration-200"
+                  className="block py-2 text-gray-700 font-medium hover:text-orange-700 transition-colors duration-200"
                   onClick={() => setMenuOpen(false)}
                 >
                   {label}
@@ -95,7 +96,7 @@ export default function Header() {
             <li className="pt-2">
               <Link
                 href={CTA.href}
-                className="block text-center bg-orange-600 text-white font-semibold py-2 rounded-full hover:bg-orange-700 transition-colors duration-200"
+                className="block text-center bg-orange-700 text-white font-semibold py-2 rounded-full hover:bg-orange-800 transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 {CTA.label}

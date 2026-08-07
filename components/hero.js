@@ -32,7 +32,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#contact"
-              className="bg-orange-600 text-white px-8 py-3 rounded-full text-base font-semibold hover:bg-orange-500 transition-colors duration-200"
+              className="bg-orange-700 text-white px-8 py-3 rounded-full text-base font-semibold hover:bg-orange-800 transition-colors duration-200"
             >
               Dołącz teraz
             </a>

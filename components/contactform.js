@@ -40,11 +40,13 @@ export default function ContactForm() {
           type="text"
           placeholder="Jan Kowalski"
           autoComplete="name"
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? 'name-error' : undefined}
           className={inputClass(!!errors.name)}
           {...register('name', { required: 'Imię jest wymagane.' })}
         />
         {errors.name && (
-          <p className="text-red-500 text-xs mt-1.5" role="alert">{errors.name.message}</p>
+          <p id="name-error" className="text-red-500 text-xs mt-1.5" role="alert">{errors.name.message}</p>
         )}
       </div>
 
@@ -58,6 +60,8 @@ export default function ContactForm() {
           placeholder="jan@example.com"
           autoComplete="email"
           spellCheck={false}
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'email-error' : undefined}
           className={inputClass(!!errors.email)}
           {...register('email', {
             required: 'Email jest wymagany.',
@@ -65,7 +69,7 @@ export default function ContactForm() {
           })}
         />
         {errors.email && (
-          <p className="text-red-500 text-xs mt-1.5" role="alert">{errors.email.message}</p>
+          <p id="email-error" className="text-red-500 text-xs mt-1.5" role="alert">{errors.email.message}</p>
         )}
       </div>
 
@@ -77,12 +81,26 @@ export default function ContactForm() {
           id="message"
           placeholder="Napisz wiadomość…"
           rows={5}
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'message-error' : undefined}
           className={inputClass(!!errors.message)}
           {...register('message', { required: 'Wiadomość jest wymagana.' })}
         />
         {errors.message && (
-          <p className="text-red-500 text-xs mt-1.5" role="alert">{errors.message.message}</p>
+          <p id="message-error" className="text-red-500 text-xs mt-1.5" role="alert">{errors.message.message}</p>
         )}
+      </div>
+
+      {/* Honeypot — hidden from users, catches bots. */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Nie wypełniaj tego pola</label>
+        <input
+          id="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('website')}
+        />
       </div>
 
       {status === 'success' && <Alert variant="success">Wiadomość wysłana. Dziękujemy!</Alert>}
@@ -91,7 +109,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-orange-600 text-white font-semibold py-3 rounded-xl hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+        className="w-full bg-orange-700 text-white font-semibold py-3 rounded-xl hover:bg-orange-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
       >
         {isSubmitting ? 'Wysyłanie\u2026' : 'Wyślij wiadomość'}
       </button>

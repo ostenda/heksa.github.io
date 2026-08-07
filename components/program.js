@@ -54,19 +54,19 @@ export default function Program() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent" />
-                <span className="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">
+                <span className="absolute top-4 left-4 bg-orange-700 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">
                   {badge}
                 </span>
               </div>
 
               {/* Content */}
               <div className="p-6">
-                <p className="text-orange-600 text-xs font-semibold uppercase tracking-wide mb-1">{subtitle}</p>
+                <p className="text-orange-700 text-xs font-semibold uppercase tracking-wide mb-1">{subtitle}</p>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{description}</p>
                 <a
                   href="#contact"
-                  className="mt-5 inline-flex items-center gap-1 text-orange-600 font-semibold text-sm group/link"
+                  className="mt-5 inline-flex items-center gap-1 text-orange-700 font-semibold text-sm group/link"
                 >
                   Zapisz się
                   <svg className="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

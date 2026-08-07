@@ -3,7 +3,7 @@ export default function SectionHeader({ eyebrow, title, description, light = fal
   return (
     <div className="text-center mb-16">
       {eyebrow && (
-        <span className={`text-sm font-semibold uppercase tracking-widest ${light ? 'text-orange-500' : 'text-orange-600'}`}>
+        <span className={`text-sm font-semibold uppercase tracking-widest ${light ? 'text-orange-500' : 'text-orange-700'}`}>
           {eyebrow}
         </span>
       )}
