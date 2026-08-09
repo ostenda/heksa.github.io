@@ -20,7 +20,9 @@ export default function Header() {
     { href: '#schedule', label: 'Plan' },
   ];
 
-  const CTA = { href: '#contact', label: 'Kontakt' };
+  // Scrolls to the on-page contact info (not the modal — see contact-modal.js,
+  // which only reacts to the #contact hash).
+  const CTA = { href: '#contact-info', label: 'Kontakt' };
 
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md' : 'bg-white/95 backdrop-blur-sm shadow-sm'}`}>
@@ -52,8 +54,6 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          {/* Native <a>: a same-page hash change fires `hashchange`, which the
-              contact modal listens for. Next <Link> uses History API (no event). */}
           <a
             href={CTA.href}
             className="bg-orange-700 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-orange-800 transition-colors duration-200"

@@ -18,9 +18,10 @@ export default function Home() {
         <div id="schedule"><Schedule /></div>
 
         {/* Contact section */}
-        {/* No id="contact": #contact only triggers the modal (via hash), it is
-            not a scroll target — CTAs open the popup without jumping the page. */}
-        <section className="bg-gray-950 py-24">
+        {/* id="contact-info" (not "contact"): the header nav scrolls here to show
+            the info directly, while #contact stays reserved for opening the
+            modal (via hash) without triggering a scroll. */}
+        <section id="contact-info" className="bg-gray-950 py-24">
           <SectionWrapper>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               {/* Left */}
@@ -69,7 +70,7 @@ export default function Home() {
           <SectionWrapper className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
             <p>© {new Date().getFullYear()} KS HEKSA — Klub Tenisa Stołowego</p>
             <a
-              href="https://www.facebook.com"
+              href="https://www.facebook.com/ksheksa"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-orange-500 transition-colors duration-200"
